@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Journal 2025–2026</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #111;
+        color: #fff;
+        margin: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th, td {
+        border: 1px solid #555;
+        padding: 15px;
+        text-align: left;
+        position: relative;
+        transition: all 2s ease;
+        cursor: pointer;
+    }
+
+    td:hover {
+        filter: hue-rotate(90deg);
+        box-shadow: 0 0 20px #ff0;
+        background-color: rgba(255,255,0,0.2);
+        color: #000;
+    }
+
+    td img {
+        max-width: 100px;
+        display: block;
+        margin-top: 10px;
+        border-radius: 10px;
+        transition: all 2s ease;
+    }
+
+    td:hover img {
+        filter: hue-rotate(180deg) saturate(2);
+        transform: scale(1.1);
+    }
+
+    th {
+        background-color: #222;
+        color: #fff;
+    }
+
+</style>
+</head>
+<body>
+
+<h1>Interview Journal 2025–2026</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Petsa</th>
+            <th>Tanong</th>
+            <th>Sagot</th>
+            <th>Picture</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>2026-01-11</td>
+            <td>Kung namatay ang jowa mong nanay sa isla, dadamihin mo ba mga nanay mo in the future na walang selosan?</td>
+            <td id="aiText">
+                Oo kung mamatay man si nanay na monogamy na nagseselos at napunta sa sementeryo move on nako may third party nayan kaya ayaw ko sa monogamy isa lang pwede dadami ex nya bahala sya sa buhay nua. pero sa polygamy na bagong simula walang ex na may third party yun kadi ang goal mg polygamy lahat sila focus sakin para hindi mapaaway sa kabila kaya lang nahirapan makamove on ang isang tao kapag sementeryo na sakin ayoko na nga sa monogamy kasi ex vs bago yun ang bagong darating sila na yung loyal wag yung sya lang sila lahat sila akin kung anak ko yung aking mga isla dadami mga nanayan ko sa party kasi pag naiwan si nanay na mag-isa sya maghabol para hindi tayo tanga malinaw kaya ayaw ko magcelebrate sa all souls day na sementeryo kasi ayoko sa monogamy kasi buwan ng mga exes yun celebrate natin polygamy law yung ang holiday para mga buhay third parties.
+            </td>
+            <td><img src="https://picsum.photos/100/100" alt="Nanay"></td>
+        </tr>
+    </tbody>
+</table>
+
+<script>
+    const aiText = document.getElementById('aiText');
+
+    aiText.addEventListener('click', () => {
+        // Prompt for male/female voice
+        let gender = prompt("Pumili ng boses: male o female", "male");
+        if (!gender) gender = "male";
+
+        const utterance = new SpeechSynthesisUtterance(aiText.innerText);
+        utterance.lang = 'tl-PH';
+        utterance.rate = 1; // normal speed
+        utterance.pitch = gender === "female" ? 1.2 : 1; // slight pitch change for female
+        speechSynthesis.speak(utterance);
+    });
+</script>
+
+</body>
+</html>
